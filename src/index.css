@@ -7,33 +7,33 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
+    --background: 220 18% 95%;
     --foreground: 220 20% 10%;
 
-    --card: 0 0% 100%;
+    --card: 220 20% 98%;
     --card-foreground: 220 20% 10%;
 
-    --popover: 0 0% 100%;
+    --popover: 220 20% 98%;
     --popover-foreground: 220 20% 10%;
 
-    --primary: 172 66% 50%;
-    --primary-foreground: 220 20% 10%;
+    --primary: 204 42% 38%;
+    --primary-foreground: 210 40% 98%;
 
-    --secondary: 220 14% 96%;
+    --secondary: 220 14% 93%;
     --secondary-foreground: 220 20% 10%;
 
-    --muted: 220 14% 96%;
+    --muted: 220 14% 93%;
     --muted-foreground: 220 10% 40%;
 
-    --accent: 172 66% 50%;
+    --accent: 204 30% 90%;
     --accent-foreground: 220 20% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 172 66% 50%;
+    --border: 220 13% 86%;
+    --input: 220 13% 86%;
+    --ring: 204 42% 38%;
 
     --radius: 0.75rem;
 
@@ -47,9 +47,9 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
 
     /* Custom tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(172 66% 50%), hsl(190 70% 45%));
-    --gradient-hero: linear-gradient(180deg, hsl(220 20% 98%) 0%, hsl(220 20% 94%) 100%);
-    --shadow-glow: 0 0 40px hsl(172 66% 50% / 0.2);
+    --gradient-primary: linear-gradient(135deg, hsl(204 42% 38%), hsl(195 32% 52%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 18% 96%) 0%, hsl(220 18% 92%) 100%);
+    --shadow-glow: 0 0 40px hsl(204 42% 38% / 0.16);
     --shadow-card: 0 4px 20px hsl(220 20% 10% / 0.08);
     --font-mono: 'JetBrains Mono', monospace;
     --font-sans: 'Inter', sans-serif;
@@ -104,7 +104,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
@@ -112,7 +112,12 @@
     font-family: var(--font-sans);
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-mono);
   }
 }
@@ -130,6 +135,27 @@
   .card-shadow {
     box-shadow: var(--shadow-card);
   }
+
+  .section-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--ring)) transparent;
+  }
+
+  .section-scroll::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .section-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .section-scroll::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--ring) / 0.9);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
 }
 
 @layer components {
@@ -138,8 +164,16 @@
   }
 
   @keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
+
+    0%,
+    50% {
+      opacity: 1;
+    }
+
+    51%,
+    100% {
+      opacity: 0;
+    }
   }
 
   .skill-card {
@@ -149,6 +183,14 @@
   .skill-card:hover {
     @apply border-primary;
     box-shadow: var(--shadow-glow);
+  }
+
+  .section-panel {
+    @apply border-y border-border/60 bg-card/90 shadow-card;
+  }
+
+  .dark .section-panel {
+    @apply border-transparent bg-transparent shadow-none;
   }
 
   .nav-link {

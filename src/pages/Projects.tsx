@@ -1,14 +1,11 @@
 import { Helmet } from "react-helmet-async";
-import { Github, Youtube,EyeOff, ArrowLeft, ExternalLink, ChevronDown } from "lucide-react";
+import { Github, Youtube, EyeOff, ArrowLeft, ExternalLink, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import premiere from "@/assets/priemere.png";
-import spg from "@/assets/poultry.png";
-import rr from "@/assets/rr.png";
-import farm from "@/assets/farm.png";
+import { allProjects } from "@/data/projects";
 
 const Projects = () => {
   const [expandedDescriptions, setExpandedDescriptions] = useState<Set<string>>(new Set());
@@ -23,62 +20,14 @@ const Projects = () => {
     setExpandedDescriptions(newExpanded);
   };
 
-  const allProjects = [
-    {
-      title: "Premiere: SHS Student Registration System",
-      description: "Comprehensive Laravel-based platform that automates student enrollment, section assignment, and payment tracking with secure role-based access. Features dynamic scheduling, CRUD management for academic components, and automated report generation.",
-      image: premiere,
-      github: "https://github.com/razel-rollback/Premiere",
-      youtube: "null",
-      tags: ["Laravel", "MySQL", "PHP", "Bootstrap", "JavaScript"],
-      liveDemo: "#",
-    },
-    {
-      title: "Smart Poultry Guardian",
-      description: "IoT solution for poultry farm automation using Arduino sensors (DHT22, LDR) and actuators controlled via Python-to-Arduino serial bridge. Laravel web dashboard for real-time monitoring, device control, and programmable schedules.",
-      image: spg,
-      github: "https://github.com/razel-rollback/smart_poultry_guardian",
-      youtube: "null",
-      tags: ["Arduino", "Python", "Laravel", "IoT", "MySQL"],
-      liveDemo: "#",
-    },
-    {
-      title: "Portfolio Website",
-      description: "Sleek, responsive portfolio website with dark mode interface and smooth animations. Built with modern UI/UX principles using shadcn/ui components for optimal user experience.",
-      image: rr,
-      github: "https://github.com/razel-rollback/razel-rollback.com",
-      youtube: "null",
-      tags: ["React", "TypeScript", "Tailwind", "Vite", "Shadcn/UI"],
-      liveDemo: "https://razel-rollback.github.io/rr/",
-    },
-    {
-      title: "Web Development Learning Farm",
-      description: "A  collection of projects documenting my basic HTML/CSS journey. Includes Frontend Mentor challenges, FreeCodeCamp certifications, and personal portfolio projects.",
-      image: farm,
-      github: "https://github.com/razel-rollback/web-farm",
-      youtube: "null",
-      tags: ["HTML", "CSS"],
-      liveDemo: "#"
-    },
-    {
-      title: "Evergarden - Flower Shop Management System",
-      description: "A comprehensive JavaFX desktop application for managing flower shop inventory, orders, and transactions. Features include product management, real-time stock tracking, sales processing, and transaction history with MySQL database integration.",
-      image: "🌺", 
-      github: "https://github.com/razel-rollback/Evergarden", 
-      youtube: "null", 
-      tags: ["Java", "JavaFX", "MySQL", "Desktop Application", "Database", "CRUD Operations"],
-      liveDemo: "#",
-    },
-    {
-      title: "Fitbuddy - Social Fitness Companion App",
-      description: "Flutter mobile application that connects fitness enthusiasts through workout sharing and community engagement. Features include workout buddy matching via QR codes, custom workout creation, exercise library with GIF demonstrations, progress tracking, and social motivation features.",
-      image: "💪",
-      github: "https://github.com/razel-rollback/FitBuddy", 
-      youtube: "null",
-      tags: ["Dart", "Flutter", "Firebase", "Firebase Auth", "Cloudinary", "QR Code", "Mobile App"],
-      liveDemo: "#",
-    }
-  ];
+  useEffect(() => {
+    const doc = document.documentElement;
+    const prev = doc.style.scrollBehavior;
+    doc.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    // restore previous inline value (if any)
+    doc.style.scrollBehavior = prev;
+  }, []);
 
   return (
     <>
@@ -91,7 +40,7 @@ const Projects = () => {
       </Helmet>
       <div className="min-h-screen bg-background">
         <Navbar />
-        <main className="pt-24 pb-16 px-6">
+        <main className="section-panel pt-24 pb-16 px-6">
           <div className="container mx-auto max-w-6xl">
             <div className="mb-8">
               <Button variant="ghost" asChild>
@@ -184,25 +133,7 @@ const Projects = () => {
                           className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
                         >
                           <Github className="h-4 w-4" />
-                          Code
-                        </a>
-                      )}
-
-                      {/* YouTube Button - Conditional Rendering */}
-                      {project.youtube === "null" ? (
-                        <span className="flex items-center gap-2 text-sm text-muted-foreground/50 cursor-not-allowed">
-                          <EyeOff className="h-4 w-4" />
-                          Not Available
-                        </span>
-                      ) : (
-                        <a
-                          href={project.youtube}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-muted-foreground hover:text-red-500 transition-colors"
-                        >
-                          <Youtube className="h-4 w-4" />
-                          Demo
+                          Sauce
                         </a>
                       )}
 

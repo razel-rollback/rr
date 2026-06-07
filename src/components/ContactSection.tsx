@@ -31,7 +31,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 px-6">
+    <section id="contact" className="section-panel py-24 px-6">
       <div className="container mx-auto max-w-2xl">
         <div className="text-center mb-16 animate-fade-in">
           <p className="font-mono text-primary text-sm mb-4">{"// Contact"}</p>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import { ChevronDown } from "lucide-react";
-import { Link } from "react-router-dom"; // Import Link
 
 const HeroSection = () => {
   const [displayText, setDisplayText] = useState("");
@@ -22,11 +21,11 @@ const HeroSection = () => {
 
   // Simple scroll function for HashRouter
   const scrollToSection = (hash: string) => {
-  const element = document.getElementById(hash);
-  if (element) {
-    element.scrollIntoView({ behavior: "smooth" });
-  }
-};
+    const element = document.getElementById(hash);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <section
@@ -41,7 +40,7 @@ const HeroSection = () => {
           <span className="typing-cursor text-primary">|</span>
         </h1>
         <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto">
-          Full-stack developer passionate about building beautiful, functional web applications
+          Learning, building, and improving one project at a time.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
           <Button variant="hero" size="lg" onClick={() => scrollToSection("contact")}>

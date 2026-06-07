@@ -4,15 +4,27 @@ import { Button } from "./ui/button";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === "undefined") {
+      return true;
+    }
+
+    const storedTheme = window.localStorage.getItem("theme");
+    if (storedTheme) {
+      return storedTheme === "dark";
+    }
+
+    return document.documentElement.classList.contains("dark");
+  });
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.documentElement.classList.add("dark");
-  }, []);
+    document.documentElement.classList.toggle("dark", isDark);
+    window.localStorage.setItem("theme", isDark ? "dark" : "light");
+  }, [isDark]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -22,7 +34,6 @@ const Navbar = () => {
 
   const toggleTheme = () => {
     setIsDark(!isDark);
-    document.documentElement.classList.toggle("dark");
   };
 
   // Function to handle navigation - handles both routes and section scrolling
@@ -49,18 +60,17 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Home", hash: "home" },
-    { name:  "Skills", hash: "skills" },
+    { name: "Skills", hash: "skills" },
     { name: "Projects", hash: "projects" },
     { name: "Contact Me", hash: "contact" },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
           ? "bg-background/80 backdrop-blur-lg border-b border-border"
           : "bg-transparent"
-      }`}
+        }`}
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
@@ -108,10 +118,10 @@ const Navbar = () => {
             {navLinks.map((link) => (
               <button
                 key={link.name}
-                onClick={() => handleNavClick(link. hash)}
+                onClick={() => handleNavClick(link.hash)}
                 className="block py-2 font-mono text-sm text-muted-foreground hover:text-foreground w-full text-left"
               >
-                {link. name}
+                {link.name}
               </button>
             ))}
           </div>

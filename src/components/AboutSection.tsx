@@ -2,32 +2,25 @@ import profileImg from "@/assets/dp.jpg";
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-24 px-6 bg-secondary/30">
+    <section id="about" className="section-panel py-24 px-6 bg-secondary/30">
       <div className="container mx-auto max-w-6xl">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
             <p className="font-mono text-primary text-sm">{"// About Me"}</p>
             <h2 className="text-3xl md:text-4xl font-bold font-mono text-foreground">
-              Building digital experiences<span className="text-primary">_</span>
+              Exploring the Future of Software<span className="text-primary">_</span>
             </h2>
             <div className="space-y-4 text-muted-foreground">
               <p>
-                Hey there! I'm a passionate developer who loves turning ideas into reality through code. 
-                I specialize in full-stack development with a focus on creating clean, efficient, and 
-                user-friendly applications.
+                I'm an aspiring Software Engineer passionate about building web applications and learning modern technologies. I work primarily with Laravel, ASP.NET, SQL, and Git, with a strong interest in full-stack development.
               </p>
               <p>
-                When I'm not coding, you'll find me exploring new technologies, contributing to 
-                open-source projects, or learning about the latest trends in web development.
-              </p>
-              <p>
-                I believe in writing code that not only works but is also maintainable and scalable. 
-                Every project is an opportunity to learn something new and push the boundaries of what's possible.
+                I enjoy solving problems through code, exploring new tools, and continuously improving my craft as a developer. My goal is to create scalable software solutions, contribute to meaningful projects, and keep growing through learning and experience.
               </p>
             </div>
           </div>
-          
-         <div className="relative animate-scale-in flex justify-center" style={{ animationDelay: "0.3s" }}>
+
+          <div className="relative animate-scale-in flex justify-center" style={{ animationDelay: "0.3s" }}>
             <div className="w-72 aspect-square rounded-2xl overflow-hidden border-2 border-primary/20 card-shadow">
               <img
                 src={profileImg}
