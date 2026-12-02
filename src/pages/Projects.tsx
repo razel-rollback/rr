@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ProjectDetails from "@/components/ProjectDetails";
 import { allProjects } from "@/data/projects";
 
 const Projects = () => {
@@ -108,6 +109,9 @@ const Projects = () => {
                         </button>
                       )}
                     </div>
+                    {expandedDescriptions.has(project.title) && (
+                      <ProjectDetails project={project} />
+                    )}
                     <div className="flex flex-wrap gap-2">
                       {project.tags.map((tag) => (
                         <span

@@ -3,6 +3,7 @@ import { Button } from "./ui/button";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { featuredProjects } from "@/data/projects";
+import ProjectDetails from "./ProjectDetails";
 
 const ProjectsSection = () => {
   const [expandedDescriptions, setExpandedDescriptions] = useState<Set<string>>(new Set());
@@ -74,6 +75,9 @@ const ProjectsSection = () => {
                     </button>
                   )}
                 </div>
+                {expandedDescriptions.has(project.title) && (
+                  <ProjectDetails project={project} />
+                )}
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span

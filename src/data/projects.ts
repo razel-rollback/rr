@@ -12,9 +12,81 @@ export type Project = {
     github: string;
     tags: string[];
     liveDemo: string;
+    role?: string;
+    keyFeatures?: string[];
+    skillsDemonstrated?: string[];
 };
 
 export const allProjects: Project[] = [
+    {
+        title: "Fruit Stand Inventory & Sales Management System",
+        description:
+            "Laravel web application for managing fruit retail operations, from inventory and supplier transactions to cashier sales and reporting. Separate admin, manager, and cashier workflows support day-to-day operations, while authentication controls and audit tools help protect administrative access.",
+        image: "🍎",
+        github: "https://github.com/razel-rollback/IT12FINAL",
+        tags: ["PHP", "Laravel", "MySQL", "Blade"],
+        liveDemo: "#",
+        role: "Developer",
+        keyFeatures: [
+            "Role-based workflows for administrators, managers, and cashiers",
+            "Product inventory, stock-ins, suppliers, and supplier transactions",
+            "Customer and walk-in sales, receipts, and sales reports",
+            "Inventory reports, exports, and stock edit history",
+            "CAPTCHA, two-factor authentication, login auditing, and IP blocking",
+        ],
+        skillsDemonstrated: [
+            "Full-stack web development",
+            "Relational database integration",
+            "Role-based application workflows",
+            "Reporting and authentication",
+        ],
+    },
+    {
+        title: "SK Hub - Barangay Service Reservation System",
+        description:
+            "Laravel platform for residents to browse barangay services and reserve available dates and time slots. An administrative workspace supports service availability, reservation oversight, account review, and reporting.",
+        image: "🏛️",
+        github: "https://github.com/razel-rollback/SK-HUB-BARANGAY-PROJECT",
+        tags: ["PHP", "Laravel", "MySQL", "Blade"],
+        liveDemo: "#",
+        role: "Developer",
+        keyFeatures: [
+            "Resident registration, account review, and role-specific experiences",
+            "Service reservations with date and time-slot availability",
+            "Admin tools for services, reservations, closures, and archives",
+            "Reservation history and ticket views for residents",
+            "CSV and PDF report exports",
+        ],
+        skillsDemonstrated: [
+            "Full-stack web development",
+            "Scheduling and reservation workflows",
+            "Role-based access patterns",
+            "Database-backed reporting",
+        ],
+    },
+    {
+        title: "MGSMS - Inventory & Production Management System",
+        description:
+            "Laravel application coordinating inventory and production operations. Production staff can submit stock requests, while manager workflows handle approvals across stock movements, purchase orders, deliveries, and adjustments.",
+        image: "🏭",
+        github: "https://github.com/razel-rollback/MGSMS",
+        tags: ["PHP", "Laravel", "MySQL", "Blade"],
+        liveDemo: "#",
+        role: "Developer",
+        keyFeatures: [
+            "Production staff stock requests with manager approval workflows",
+            "Purchase orders, deliveries, stock-in, and stock-out requests",
+            "Inventory and supplier management",
+            "Stock adjustments and movement tracking",
+            "Low-stock, top-selling, and stock reporting views",
+        ],
+        skillsDemonstrated: [
+            "Full-stack web development",
+            "Inventory and workflow modeling",
+            "Relational database integration",
+            "Role-oriented dashboard development",
+        ],
+    },
     {
         title: "DriveAway - Enterprise Asset System",
         description:
