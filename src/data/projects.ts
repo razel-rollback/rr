@@ -95,6 +95,20 @@ export const allProjects: Project[] = [
         github: "https://github.com/razel-rollback/DriveAway",
         tags: ["ASP.NET Core", "C#", "SQL Server", "Razor Pages", "Tailwind", "JavaScript"],
         liveDemo: "https://driveaway.runasp.net/",
+        role: "Developer",
+        keyFeatures: [
+            "Centralized fleet and asset inventory",
+            "Vehicle rental operations",
+            "Maintenance tracking",
+            "Finance integration and reporting",
+            "Role-based access and audit logging",
+        ],
+        skillsDemonstrated: [
+            "ASP.NET Core web development",
+            "Relational database integration",
+            "Fleet and rental workflow development",
+            "Role-based access and audit logging",
+        ],
     },
     {
         title: "Weatherly - Weather Forecasting App",
@@ -131,6 +145,19 @@ export const allProjects: Project[] = [
         github: "https://github.com/razel-rollback/smart_poultry_guardian",
         tags: ["Arduino", "Python", "Laravel", "IoT", "MySQL"],
         liveDemo: "#",
+        role: "Developer",
+        keyFeatures: [
+            "Poultry environment monitoring with DHT22 and LDR sensors",
+            "Arduino actuators controlled through a Python serial bridge",
+            "Laravel dashboard for real-time monitoring and device control",
+            "Programmable automation schedules",
+        ],
+        skillsDemonstrated: [
+            "IoT system development",
+            "Arduino sensor and actuator integration",
+            "Python serial communication",
+            "Laravel dashboard and database integration",
+        ],
     },
     {
         title: "Web Development Learning Farm",
