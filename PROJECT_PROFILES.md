@@ -98,3 +98,25 @@ IoT solution for poultry farm automation using Arduino sensors and actuators con
 **Skills Demonstrated:** IoT system development, Arduino sensor and actuator integration, Python serial communication, and Laravel dashboard and database integration.
 
 **Repository:** [smart_poultry_guardian](https://github.com/razel-rollback/smart_poultry_guardian)
+
+## Premiere - SHS Student Registration System
+
+**Project Description**
+Laravel-based platform that streamlines senior high school enrollment, section assignment, and payment tracking. Administrators can manage academic components, review student admissions, maintain schedules, and generate reports.
+
+**My Role:** Developer
+
+**Technologies Used:** Laravel, MySQL, PHP, Bootstrap, JavaScript
+
+**Key Features:**
+- Student registration and enrollment processing
+- Admission review with enrollment approval and rejection
+- Section assignment and academic track management
+- Schedule management for classes
+- Payment tracking and student payment access
+- CRUD management for subjects, sections, teachers, strands, and grade levels
+- Automated report generation
+
+**Skills Demonstrated:** Full-stack web development, student enrollment workflow design, relational database integration, administrative CRUD, and reporting.
+
+**Repository:** [Premiere](https://github.com/razel-rollback/Premiere)

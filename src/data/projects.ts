@@ -136,6 +136,22 @@ export const allProjects: Project[] = [
         github: "https://github.com/razel-rollback/Premiere",
         tags: ["Laravel", "MySQL", "PHP", "Bootstrap", "JavaScript"],
         liveDemo: "#",
+        role: "Developer",
+        keyFeatures: [
+            "Student registration and enrollment processing",
+            "Admission review with enrollment approval and rejection",
+            "Section assignment and academic track management",
+            "Schedule management for classes",
+            "Payment tracking and student payment access",
+            "CRUD management for subjects, sections, teachers, strands, and grade levels",
+            "Automated report generation",
+        ],
+        skillsDemonstrated: [
+            "Full-stack web development",
+            "Student enrollment workflow design",
+            "Relational database integration",
+            "Administrative CRUD and reporting",
+        ],
     },
     {
         title: "Smart Poultry Guardian",
