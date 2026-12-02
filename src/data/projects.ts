@@ -38,7 +38,7 @@ export const allProjects: Project[] = [
         description:
             "Sleek, responsive portfolio website with dark mode interface and smooth animations. Built with modern UI/UX principles using shadcn/ui components for optimal user experience.",
         image: rr,
-        github: "https://github.com/razel-rollback/razel-rollback.com",
+        github: "https://github.com/razel-rollback/rr",
         tags: ["React", "TypeScript", "Tailwind", "Vite", "Shadcn/UI"],
         liveDemo: "https://razel-rollback.github.io/rr/",
     },
